@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Should I Do?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="pixel-border">
+      <h1>WHAT SHOULD I DO?</h1>
+      <p class="subtitle">add tasks • set priority • spin the wheel</p>
+    </header>
+
+    <main>
+      <section class="tasks-panel pixel-border">
+        <h2>MY TASKS</h2>
+        <div class="add-task">
+          <input type="text" id="taskInput" placeholder="e.g. wash dishes" maxlength="24" class="pixel-input">
+          <label class="priority-label">Priority (1-5):</label>
+          <input type="number" id="priorityInput" min="1" max="5" value="3" class="pixel-input priority-num">
+          <button type="button" id="addBtn" class="pixel-btn">ADD</button>
+        </div>
+        <div class="task-list-wrapper">
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+      </section>
+
+      <div class="wheel-launcher">
+        <button type="button" id="showWheelBtn" class="pixel-btn spin-btn" disabled>
+          WHAT SHOULD I DO?
+        </button>
+        <p id="spinLimitMsgLaunch" class="spin-limit-msg hidden"></p>
+      </div>
+
+      <section class="wheel-section" id="wheelSection">
+        <button type="button" id="backToTasksBtn" class="pixel-btn back-btn">BACK TO TASKS</button>
+        <div id="resultBox" class="result-box hidden">
+          <span id="resultText"></span>
+        </div>
+        <div class="wheel-container">
+          <canvas id="wheel" width="440" height="440"></canvas>
+          <div class="wheel-pointer"></div>
+        </div>
+        <div class="sound-choice">
+          <span class="sound-choice-label">Sound:</span>
+          <label class="sound-option">
+            <input type="radio" name="spinSound" value="clicks" checked>
+            <span>clicks</span>
+          </label>
+          <label class="sound-option">
+            <input type="radio" name="spinSound" value="gambling">
+            <span>lets go</span>
+          </label>
+        </div>
+        <button type="button" id="spinBtn" class="pixel-btn spin-btn" disabled>
+          WHAT SHOULD I DO?
+        </button>
+        <p id="spinLimitMsg" class="spin-limit-msg hidden"></p>
+      </section>
+    </main>
+
+    <footer class="pixel-border">
+      <p>1 spin per day • add at least 2 tasks to play</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

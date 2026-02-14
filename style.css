@@ -1,0 +1,433 @@
+/* Pixel art style - What Should I Do */
+
+:root {
+  --bg: #1a1a2e;
+  --panel: #16213e;
+  --accent: #e94560;
+  --accent2: #0f3460;
+  --gold: #ffd700;
+  --green: #00ff88;
+  --text: #eaeaea;
+  --border: #e94560;
+  --pixel-size: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Press Start 2P", cursive;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.8;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.screen {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tasks-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.task-list-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 -4px 0 0;
+  padding-right: 4px;
+}
+
+/* Pixel-style borders (chunky outline) */
+.pixel-border {
+  border: 4px solid var(--border);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    4px 4px 0 var(--accent2),
+    8px 8px 0 rgba(0, 0, 0, 0.3);
+  background: var(--panel);
+}
+
+header {
+  text-align: center;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 14px;
+  margin: 0 0 12px 0;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--accent2);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 8px;
+  color: var(--text);
+  opacity: 0.9;
+  margin: 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .wheel-launcher {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .wheel-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease-out, visibility 0.3s;
+    overflow-y: auto;
+  }
+
+  .wheel-section.is-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .wheel-section .back-btn {
+    display: block;
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 8px;
+    padding: 8px 12px;
+  }
+}
+
+@media (min-width: 701px) {
+  .wheel-launcher {
+    display: none;
+  }
+
+  .wheel-section .back-btn {
+    display: none;
+  }
+}
+
+.tasks-panel {
+  padding: 16px;
+}
+
+.tasks-panel h2 {
+  font-size: 10px;
+  margin: 0 0 16px 0;
+  color: var(--green);
+}
+
+.add-task {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pixel-input {
+  font-family: "Press Start 2P", cursive;
+  font-size: 8px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 3px solid var(--accent2);
+}
+
+.pixel-input::placeholder {
+  color: #666;
+}
+
+#taskInput {
+  flex: 1;
+  min-width: 120px;
+}
+
+.priority-label {
+  font-size: 8px;
+  flex-basis: 100%;
+  margin-top: 4px;
+}
+
+.priority-num {
+  width: 60px;
+  text-align: center;
+}
+
+.pixel-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 8px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  border: 3px solid var(--accent2);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: -2px -2px 0 var(--accent2);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: -4px -4px 0 var(--accent2);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--bg);
+  border: 2px solid var(--accent2);
+  font-size: 8px;
+}
+
+.priority-control {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.task-item .priority-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 8px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent2);
+  color: var(--gold);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.task-item .priority-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.task-item .priority {
+  min-width: 20px;
+  padding: 2px 4px;
+  background: var(--bg);
+  color: var(--gold);
+  text-align: center;
+  font-size: 8px;
+}
+
+.task-item .label {
+  flex: 1;
+  word-break: break-word;
+}
+
+.task-item .del-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 8px;
+  padding: 4px 8px;
+  background: var(--accent);
+  color: white;
+  border: 2px solid var(--accent2);
+  cursor: pointer;
+}
+
+.task-item .del-btn:hover {
+  background: #ff6b6b;
+}
+
+.wheel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#wheel {
+  display: block;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 32px solid var(--gold);
+  filter: drop-shadow(0 2px 0 var(--accent2));
+  z-index: 10;
+  pointer-events: none;
+}
+
+.result-box {
+  padding: 12px 20px;
+  font-size: 10px;
+  color: var(--gold);
+  background: var(--accent2);
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.result-box.hidden {
+  visibility: hidden;
+}
+
+.spin-btn {
+  font-size: 10px;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, var(--gold) 0%, #b8860b 100%);
+  color: var(--bg);
+  border-color: #8b6914;
+}
+
+.spin-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffe44d 0%, var(--gold) 100%);
+}
+
+.sound-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 8px;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+.sound-choice-label {
+  color: var(--accent2);
+}
+
+.sound-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sound-option input {
+  width: 12px;
+  height: 12px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.sound-option span {
+  font-family: "Press Start 2P", cursive;
+}
+
+.spin-limit-msg {
+  font-size: 8px;
+  color: var(--accent);
+  margin: 8px 0 0 0;
+  text-align: center;
+}
+
+.spin-limit-msg.hidden {
+  visibility: hidden;
+}
+
+footer {
+  padding: 12px 20px;
+  font-size: 8px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+footer p {
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
